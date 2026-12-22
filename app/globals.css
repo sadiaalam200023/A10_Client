@@ -1,22 +1,21 @@
+
 @import "tailwindcss";
+@plugin "daisyui";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F3EEE3;
+  --foreground: #393B32;
+
+  --oat-beige: #F3EEE3;
+  --sage-green: #87947A;
+  --soft-gold: #D5B45C;
+  --warm-ivory: #FFFDF8;
+  --deep-olive: #393B32;
+  --sand: #DDD5C7;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
