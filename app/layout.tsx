@@ -1,7 +1,7 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
-
+import ToastProvider from "@/app/sharedcomponents/ToastProvider";
 export const metadata: Metadata = {
   title: "Bechedaw | Buy, Sell & Discover",
   description:
@@ -15,7 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+         <ToastProvider />
+         {children}</body>
     </html>
   );
 }
