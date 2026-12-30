@@ -130,7 +130,7 @@ export default function Footer() {
       <div className="border-t border-[#77786D]/40">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-6 text-center text-xs text-[#BDBCB2] sm:flex-row lg:px-8">
           <p>
-            © {new Date().getFullYear()} Bechedaw. All rights reserved.
+            ©2026 Bechedaw. All rights reserved.
           </p>
 
           <p>Give good things a second home.</p>

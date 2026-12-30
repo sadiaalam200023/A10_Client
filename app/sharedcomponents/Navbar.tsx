@@ -3,13 +3,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   FiMenu,
   FiX,
   FiSearch,
   FiShoppingBag,
- 
+  FiUser,
+  FiLogOut,
 } from "react-icons/fi";
+import { authClient } from "@/lib/auth-client";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -21,6 +24,43 @@ const navLinks = [
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const router = useRouter();
+
+  // Get the current Better Auth session
+  const { data: session, isPending } = authClient.useSession();
+
+  const user = session?.user;
+
+const role = (
+  user as typeof user & {
+    role?: "buyer" | "seller" | "admin";
+  }
+)?.role;
+
+  // Determine dashboard based on user role
+  const dashboardLink =
+    role === "admin"
+      ? "/dashboard/admin"
+      : role === "seller"
+        ? "/dashboard/seller"
+        : "/dashboard/buyer";
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+
+    try {
+      await authClient.signOut();
+      setIsMenuOpen(false);
+      router.push("/");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout failed:", error);
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#DDD5C7] bg-[#FFFDF8]/95 backdrop-blur-md">
@@ -60,19 +100,46 @@ export default function Navbar() {
             <FiSearch size={19} />
           </Link>
 
-          <Link
-            href="/login"
-            className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#393B32] transition-colors hover:bg-[#F3EEE3]"
-          >
-            Log In
-          </Link>
+          {!isPending && (
+            <>
+              {user ? (
+                <>
+                  <Link
+                    href={dashboardLink}
+                    className="flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-[#393B32] transition-colors hover:bg-[#F3EEE3]"
+                  >
+                    <FiUser size={17} />
+                    Dashboard
+                  </Link>
 
-          <Link
-            href="/register"
-            className="rounded-full bg-[#87947A] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#727F66]"
-          >
-            Sign Up
-          </Link>
+                  <button
+                    onClick={handleLogout}
+                    disabled={isLoggingOut}
+                    className="flex items-center gap-2 rounded-full border border-[#DDD5C7] px-5 py-2.5 text-sm font-semibold text-[#393B32] transition-colors hover:bg-[#F3EEE3] disabled:opacity-50"
+                  >
+                    <FiLogOut size={17} />
+                    {isLoggingOut ? "Logging out..." : "Log Out"}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#393B32] transition-colors hover:bg-[#F3EEE3]"
+                  >
+                    Log In
+                  </Link>
+
+                  <Link
+                    href="/register"
+                    className="rounded-full bg-[#87947A] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#727F66]"
+                  >
+                    Sign Up
+                  </Link>
+                </>
+              )}
+            </>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -102,23 +169,49 @@ export default function Navbar() {
               </Link>
             ))}
 
-            <div className="mt-2 flex gap-3 border-t border-[#DDD5C7] pt-4">
-              <Link
-                href="/login"
-                onClick={() => setIsMenuOpen(false)}
-                className="flex-1 rounded-full border border-[#87947A] py-2.5 text-center text-sm font-semibold text-[#393B32]"
-              >
-                Log In
-              </Link>
+            {!isPending && (
+              <div className="mt-2 flex gap-3 border-t border-[#DDD5C7] pt-4">
+                {user ? (
+                  <>
+                    <Link
+                      href={dashboardLink}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#87947A] py-2.5 text-sm font-semibold text-[#393B32]"
+                    >
+                      <FiUser />
+                      Dashboard
+                    </Link>
 
-              <Link
-                href="/register"
-                onClick={() => setIsMenuOpen(false)}
-                className="flex-1 rounded-full bg-[#87947A] py-2.5 text-center text-sm font-semibold text-white"
-              >
-                Sign Up
-              </Link>
-            </div>
+                    <button
+                      onClick={handleLogout}
+                      disabled={isLoggingOut}
+                      className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#87947A] py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                    >
+                      <FiLogOut />
+                      {isLoggingOut ? "Logging out..." : "Log Out"}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex-1 rounded-full border border-[#87947A] py-2.5 text-center text-sm font-semibold text-[#393B32]"
+                    >
+                      Log In
+                    </Link>
+
+                    <Link
+                      href="/register"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex-1 rounded-full bg-[#87947A] py-2.5 text-center text-sm font-semibold text-white"
+                    >
+                      Sign Up
+                    </Link>
+                  </>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

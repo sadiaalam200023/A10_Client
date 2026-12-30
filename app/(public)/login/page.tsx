@@ -48,7 +48,7 @@ export default function LoginPage() {
           router.push("/seller-pending");
         }
       } else {
-        router.push("/dashboard/user");
+        router.push("/dashboard/buyer");
       }
 
       router.refresh();
