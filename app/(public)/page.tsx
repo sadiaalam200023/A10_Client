@@ -7,6 +7,11 @@ import {
   FiMapPin,
   FiArrowRight,
   FiPackage,
+  FiUserPlus,
+FiSearch,
+FiCreditCard, FiCheckSquare,
+
+
 } from "react-icons/fi";
 import { FiGrid } from "react-icons/fi";
 interface Listing {
@@ -385,6 +390,89 @@ return (
     )}
   </div>
 </section>
+
+
+{/* How BecheDaw Works */}
+<section className="bg-[#F3EEE3] px-6 py-20">
+  <div className="mx-auto max-w-7xl">
+
+    {/* Heading */}
+    <div className="mx-auto mb-14 max-w-2xl text-center">
+      <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-[#87947A]">
+        Simple & Easy
+      </p>
+      <h2 className="text-3xl font-bold text-[#393B32] sm:text-4xl">
+        How BecheDaw Works
+      </h2>
+      <p className="mt-4 text-[#77766D]">
+        Buying and selling pre-loved items has never been easier.
+        Get started in just four simple steps.
+      </p>
+    </div>
+
+    {/* Steps */}
+    <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+      {/* Step 1 */}
+      <div className="rounded-2xl bg-white p-7 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E9EEDD] text-[#68775D]">
+          <FiUserPlus size={30} />
+        </div>
+        <span className="text-sm font-bold text-[#D5B45C]">STEP 01</span>
+        <h3 className="mt-2 text-lg font-bold text-[#393B32]">
+          Create an Account
+        </h3>
+        <p className="mt-3 text-sm leading-6 text-[#77766D]">
+          Sign up as a buyer or seller and become part of our community.
+        </p>
+      </div>
+
+      {/* Step 2 */}
+      <div className="rounded-2xl bg-white p-7 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F7EED6] text-[#A88B3D]">
+          <FiSearch size={30} />
+        </div>
+        <span className="text-sm font-bold text-[#D5B45C]">STEP 02</span>
+        <h3 className="mt-2 text-lg font-bold text-[#393B32]">
+          Browse or List
+        </h3>
+        <p className="mt-3 text-sm leading-6 text-[#77766D]">
+          Discover pre-loved treasures or list your own items for sale.
+        </p>
+      </div>
+
+      {/* Step 3 */}
+      <div className="rounded-2xl bg-white p-7 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E9EEDD] text-[#68775D]">
+          <FiCreditCard size={30} />
+        </div>
+        <span className="text-sm font-bold text-[#D5B45C]">STEP 03</span>
+        <h3 className="mt-2 text-lg font-bold text-[#393B32]">
+          Make a Transaction
+        </h3>
+        <p className="mt-3 text-sm leading-6 text-[#77766D]">
+          Connect with the seller and complete your purchase through the platform.
+        </p>
+      </div>
+
+      {/* Step 4 */}
+      <div className="rounded-2xl bg-white p-7 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F7EED6] text-[#A88B3D]">
+        <FiCheckSquare size={30} />
+        </div>
+        <span className="text-sm font-bold text-[#D5B45C]">STEP 04</span>
+        <h3 className="mt-2 text-lg font-bold text-[#393B32]">
+          Receive & Review
+        </h3>
+        <p className="mt-3 text-sm leading-6 text-[#77766D]">
+          Receive your item and share your experience with the community.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
   </main>
 );
