@@ -1,5 +1,8 @@
 
+
+
 "use client";
+
 import { toast } from "react-toastify";
 import { useState } from "react";
 import Link from "next/link";
@@ -14,54 +17,53 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [accountType, setAccountType] = useState<"buyer" | "seller">("buyer");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
-  setError("");
+    e.preventDefault();
 
-  if (password !== confirmPassword) {
-    toast.error("Passwords do not match!");
-    return;
-  }
-
-  setLoading(true);
-
-  try {
-    const { error } = await authClient.signUp.email({
-      name,
-      email,
-      password,
-      accountType,
-    } as Parameters<typeof authClient.signUp.email>[0]);
-
-    if (error) {
-      toast.error(error.message || "Registration failed!");
+    if (password !== confirmPassword) {
+      toast.error("Passwords do not match!");
       return;
     }
 
-    toast.success("Account created successfully!");
+    setLoading(true);
 
-    setTimeout(() => {
-      if (accountType === "seller") {
-        router.push("/seller-pending");
-      } else {
-        router.push("/dashboard/buyer");
+    try {
+      const { error } = await authClient.signUp.email({
+        name,
+        email,
+        password,
+        accountType: "buyer",
+      } as Parameters<typeof authClient.signUp.email>[0]);
+
+      if (error) {
+        toast.error(error.message || "Registration failed!");
+        return;
       }
 
-      router.refresh();
-    }, 1000);
-  } catch {
-    toast.error("Something went wrong. Please try again.");
-  } finally {
-    setLoading(false);
-  }
-};
+      toast.success("Account created successfully!");
+
+      setTimeout(() => {
+        if (accountType === "seller") {
+          router.push("/dashboard/buyer/become-seller");
+        } else {
+          router.push("/dashboard/buyer");
+        }
+
+        router.refresh();
+      }, 1000);
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <main className="min-h-screen bg-[#FFF8EC] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm border border-[#E9DDCC]">
-        <div className="text-center mb-8">
+    <main className="flex min-h-screen items-center justify-center bg-[#FFF8EC] px-4 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-[#E9DDCC] bg-white p-8 shadow-sm">
+        <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold text-[#302820]">
             Create an account
           </h1>
@@ -158,12 +160,6 @@ export default function RegisterPage() {
               </button>
             </div>
           </div>
-
-          {error && (
-            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
-              {error}
-            </p>
-          )}
 
           <button
             type="submit"

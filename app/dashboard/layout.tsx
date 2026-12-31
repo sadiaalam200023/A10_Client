@@ -18,6 +18,7 @@ import {
   FiX,
   FiLogOut,
   FiArrowLeft,
+ 
 } from "react-icons/fi";
 
 const buyerLinks = [
@@ -25,7 +26,7 @@ const buyerLinks = [
   { name: "My Orders", href: "/dashboard/buyer/orders", icon: FiShoppingBag },
   { name: "My Reviews", href: "/dashboard/buyer/reviews", icon: FiStar },
   { name: "Become a Seller", href: "/dashboard/buyer/become-seller", icon: FiCheckCircle },
-  { name: "My Profile", href: "/dashboard/buyer/profile", icon: FiUser },
+  { name: "My Profile", href: "/dashboard/profile", icon: FiUser },
 ];
 
 const sellerLinks = [
@@ -33,14 +34,14 @@ const sellerLinks = [
   { name: "My Listings", href: "/dashboard/seller/listings", icon: FiPackage },
   { name: "Add Listing", href: "/dashboard/seller/add-listing", icon: FiCheckCircle },
   { name: "Orders", href: "/dashboard/seller/orders", icon: FiShoppingBag },
-  { name: "My Profile", href: "/dashboard/seller/profile", icon: FiUser },
+  { name: "My Profile", href: "/dashboard/profile", icon: FiUser },
 ];
 
 const adminLinks = [
   { name: "Overview", href: "/dashboard/admin", icon: FiHome },
   { name: "Manage Users", href: "/dashboard/admin/users", icon: FiUsers },
   { name: "Manage Listings", href: "/dashboard/admin/listings", icon: FiPackage },
-  { name: "Categories", href: "/dashboard/admin/categories", icon: FiGrid },
+  { name: "Manage Transactions", href: "/dashboard/admin/transactions", icon: FiGrid},
   { name: "Orders", href: "/dashboard/admin/orders", icon: FiShoppingBag },
   { name: "Seller Applications", href: "/dashboard/admin/seller-applications", icon: FiCheckCircle },
 ];

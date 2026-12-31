@@ -191,7 +191,7 @@ export default function BuyerOrdersPage() {
 
       {!loading && !error && orders.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-[#DDD5C7] bg-[#FFFDF8]">
-          <table className="w-full min-w-[850px] text-left text-sm">
+          <table className="w-full min-w-212.5 text-left text-sm">
             <thead className="border-b border-[#DDD5C7] bg-[#F3EEE3] text-[#55564D]">
               <tr>
                 <th className="px-4 py-4">Order ID</th>
