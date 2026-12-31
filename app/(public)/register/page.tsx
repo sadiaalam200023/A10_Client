@@ -47,7 +47,7 @@ export default function RegisterPage() {
       if (accountType === "seller") {
         router.push("/seller-pending");
       } else {
-        router.push("/dashboard/user");
+        router.push("/dashboard/buyer");
       }
 
       router.refresh();

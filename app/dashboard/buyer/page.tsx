@@ -69,7 +69,7 @@ export default function BuyerDashboard() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[300px] items-center justify-center">
+      <div className="flex min-h-75 items-center justify-center">
         <p className="text-[#77766D]">Loading your dashboard...</p>
       </div>
     );
