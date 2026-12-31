@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://a10-server-kappa.vercel.app/api/:path*"
+    }
+  ]
+}
