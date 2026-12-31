@@ -15,7 +15,8 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+ 
+const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
   setError("");
   setLoading(true);
@@ -26,39 +27,48 @@ export default function LoginPage() {
       password,
     });
 
-    if (error) {
-      toast.error(error.message || "Invalid email or password!");
+    if (error || !data?.user) {
+      toast.error(error?.message || "Invalid email or password!");
+      return;
+    }
+
+    // Verify that the session cookie works after login.
+    const sessionResult = await authClient.getSession();
+
+    if (!sessionResult.data?.user) {
+      toast.error("Login succeeded, but your session was not saved. Please try again.");
       return;
     }
 
     toast.success("Welcome back!");
 
-    const user = data.user as typeof data.user & {
+    const user = sessionResult.data.user as typeof sessionResult.data.user & {
       role?: string;
       sellerStatus?: string;
     };
 
-    setTimeout(() => {
-      if (user.role === "admin") {
-        router.push("/dashboard/admin");
-      } else if (user.role === "seller") {
-        if (user.sellerStatus === "approved") {
-          router.push("/dashboard/seller");
-        } else {
-          router.push("/seller-pending");
-        }
+    if (user.role === "admin") {
+      router.replace("/dashboard/admin");
+    } else if (user.role === "seller") {
+      if (user.sellerStatus === "approved") {
+        router.replace("/dashboard/seller");
       } else {
-        router.push("/dashboard/buyer");
+        router.replace("/seller-pending");
       }
+    } else {
+      router.replace("/dashboard/buyer");
+    }
 
-      router.refresh();
-    }, 1000);
-  } catch {
+    router.refresh();
+
+  } catch (error) {
+    console.error("Login error:", error);
     toast.error("Something went wrong. Please try again.");
   } finally {
     setLoading(false);
   }
 };
+
   return (
     <main className="min-h-screen bg-[#FFF8EC] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm border border-[#E9DDCC]">

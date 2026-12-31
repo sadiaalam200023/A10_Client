@@ -1,5 +1,6 @@
 
 
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -13,6 +14,14 @@ import {
 } from "react-icons/fi";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+interface Review {
+  _id?: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+  reviewerName?: string;
+}
 
 interface Listing {
   _id: string;
@@ -29,6 +38,9 @@ interface Listing {
     email?: string;
   };
   status: string;
+  reviews?: Review[];
+  averageRating?: number;
+  totalReviews?: number;
 }
 
 export default function ListingDetailsPage() {
@@ -41,12 +53,11 @@ export default function ListingDetailsPage() {
   const [buying, setBuying] = useState(false);
   const [buyError, setBuyError] = useState("");
 
-  // Fetch listing details
+  // Fetch listing details and reviews
   useEffect(() => {
     const fetchListing = async () => {
       try {
         const response = await fetch(`${API_URL}/api/listings/${id}`);
-
         const result = await response.json();
 
         if (!response.ok) {
@@ -98,7 +109,6 @@ export default function ListingDetailsPage() {
         throw new Error("Stripe checkout URL was not returned.");
       }
 
-      // Redirect buyer to Stripe's hosted checkout page
       window.location.href = result.checkoutUrl;
     } catch (err) {
       console.error("Checkout error:", err);
@@ -156,6 +166,7 @@ export default function ListingDetailsPage() {
           Back to Listings
         </Link>
 
+        {/* Listing Details */}
         <div className="grid gap-10 rounded-3xl bg-[#FFFDF8] p-6 shadow-sm md:grid-cols-2 md:p-10">
 
           {/* Listing Image */}
@@ -249,6 +260,80 @@ export default function ListingDetailsPage() {
             </div>
           </div>
         </div>
+
+        {/* Customer Reviews */}
+        <section className="mt-10 rounded-3xl bg-[#FFFDF8] p-6 shadow-sm sm:p-10">
+
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E9DDCC] pb-6">
+            <div>
+              <h2 className="text-2xl font-bold text-[#393B32]">
+                Customer Reviews
+              </h2>
+
+              <p className="mt-2 text-sm text-[#77766D]">
+                Feedback from customers who purchased this item.
+              </p>
+            </div>
+
+            <div className="text-right">
+              <p className="text-3xl font-bold text-[#A78335]">
+                {(listing.averageRating || 0).toFixed(1)} ★
+              </p>
+
+              <p className="text-sm text-[#77766D]">
+                {listing.totalReviews || 0} reviews
+              </p>
+            </div>
+          </div>
+
+          {!listing.reviews || listing.reviews.length === 0 ? (
+            <div className="py-10 text-center">
+              <p className="font-semibold text-[#393B32]">
+                No reviews yet
+              </p>
+
+              <p className="mt-2 text-sm text-[#77766D]">
+                Be the first to share your experience with this product.
+              </p>
+            </div>
+          ) : (
+            <div className="divide-y divide-[#E9DDCC]">
+              {listing.reviews.map((review, index) => (
+                <div
+                  key={review._id || index}
+                  className="py-6"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3 className="font-semibold text-[#393B32]">
+                        {review.reviewerName || "BecheDaw Customer"}
+                      </h3>
+
+                      <div className="mt-1 text-[#A78335]">
+                        {"★".repeat(review.rating)}
+                        <span className="text-[#DDD5C7]">
+                          {"★".repeat(5 - review.rating)}
+                        </span>
+                        <span className="ml-2 text-xs text-[#77766D]">
+                          {review.rating}/5
+                        </span>
+                      </div>
+                    </div>
+
+                    <span className="text-xs text-[#99958B]">
+                      {new Date(review.createdAt).toLocaleDateString()}
+                    </span>
+                  </div>
+
+                  <p className="mt-3 text-sm leading-7 text-[#55564D]">
+                    {review.comment}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
       </div>
     </div>
   );
